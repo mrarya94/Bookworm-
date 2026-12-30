@@ -283,6 +283,10 @@ export default function Create() {
     input.onchange = (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        window.alert("PDF file 5 MB se badi hai! Fast upload ke liye Google Drive ya Internet Archive ka link paste karein.");
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         setContentUrl(reader.result);
