@@ -105,7 +105,7 @@ export default function Create() {
         mediaTypes: "images",
         allowsEditing: true,
         aspect: [4, 3],
-        quality: 0.5, // lower quality for smaller base64
+        quality: 0.25, // lower quality for smaller base64
         base64: true,
       });
 
@@ -241,7 +241,7 @@ export default function Create() {
   const pickSellerScreenshot = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: "images",
-      quality: 0.5,
+      quality: 0.25,
       base64: true,
     });
     if (!result.canceled && result.assets?.[0]) {
@@ -258,7 +258,7 @@ export default function Create() {
         mediaTypes: "images",
         allowsEditing: true,
         aspect: [1, 1],
-        quality: 0.5,
+        quality: 0.25,
         base64: true,
       });
       if (!result.canceled && result.assets?.[0]) {
