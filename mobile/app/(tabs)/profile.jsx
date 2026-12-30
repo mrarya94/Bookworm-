@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
+  Platform,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { API_URL } from "../../constants/api";
@@ -69,15 +70,23 @@ export default function Profile() {
       if (!response.ok) throw new Error(data.message || "Failed to delete book");
 
       setBooks(books.filter((book) => book._id !== bookId));
-      Alert.alert("Success", "Recommendation deleted successfully");
+      const okMsg = "Recommendation deleted successfully";
+      Platform.OS === "web" ? window.alert(okMsg) : Alert.alert("Success", okMsg);
     } catch (error) {
-      Alert.alert("Error", error.message || "Failed to delete recommendation");
+      const errMsg = error.message || "Failed to delete recommendation";
+      Platform.OS === "web" ? window.alert(errMsg) : Alert.alert("Error", errMsg);
     } finally {
       setDeleteBookId(null);
     }
   };
 
   const confirmDelete = (bookId) => {
+    if (Platform.OS === "web") {
+      if (window.confirm("Are you sure you want to delete this recommendation?")) {
+        handleDeleteBook(bookId);
+      }
+      return;
+    }
     Alert.alert("Delete Recommendation", "Are you sure you want to delete this recommendation?", [
       { text: "Cancel", style: "cancel" },
       { text: "Delete", style: "destructive", onPress: () => handleDeleteBook(bookId) },
