@@ -26,6 +26,19 @@ router.post("/", protectRoute, async (req, res) => {
       imageUrl = uploadResponse.secure_url;
     }
 
+    // upload PDF to cloudinary if it's a base64 data URL and cloudinary is configured
+    let finalContentUrl = contentUrl || "";
+    if (
+      finalContentUrl.startsWith("data:") &&
+      process.env.CLOUDINARY_CLOUD_NAME &&
+      process.env.CLOUDINARY_API_KEY
+    ) {
+      const pdfUpload = await cloudinary.uploader.upload(finalContentUrl, {
+        resource_type: "auto",
+      });
+      finalContentUrl = pdfUpload.secure_url;
+    }
+
     // save to the database
     const newBook = new Book({
       title,
@@ -37,7 +50,7 @@ router.post("/", protectRoute, async (req, res) => {
       qrCode: isPaid ? qrCode || "" : "",
       sellerPhone: isPaid ? sellerPhone || "" : "",
       sellerEmail: isPaid ? sellerEmail || "" : "",
-      contentUrl: contentUrl || "",
+      contentUrl: finalContentUrl,
       user: req.user._id,
     });
 
